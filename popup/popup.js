@@ -11,6 +11,14 @@ function displayStatus(message, isError = false) {
   status.style.color = isError ? '#b3261e' : '#188038';
 }
 
+function isSupportedPageUrl(url) {
+  try {
+    return ['http:', 'https:'].includes(new URL(url).protocol);
+  } catch {
+    return false;
+  }
+}
+
 function render() {
   const query = document.querySelector('#search').value.trim().toLocaleLowerCase();
   const visible = clips.filter((clip) => {
@@ -62,8 +70,8 @@ async function refresh() {
 document.querySelector('#save-page').addEventListener('click', async () => {
   try {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-    if (!tab?.url || /^(chrome|edge):\/\//i.test(tab.url)) {
-      displayStatus('Нельзя сохранить системную страницу браузера.', true);
+    if (!tab?.url || !isSupportedPageUrl(tab.url)) {
+      displayStatus('Можно сохранить только страницу с адресом HTTP или HTTPS.', true);
       return;
     }
     const result = await addClip({ type: 'page', text: tab.url, title: tab.title || tab.url, url: tab.url });
@@ -115,7 +123,7 @@ document.querySelector('#export').addEventListener('click', async () => {
     link.href = url;
     link.download = 'web-clipper-export.json';
     link.click();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
     displayStatus('Экспорт создан.');
   } catch (error) { displayStatus(`Не удалось экспортировать записи: ${error.message}`, true); }
 });

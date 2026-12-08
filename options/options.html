@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Настройки Web Clipper</title>
+  <script type="module" src="options.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Настройки Web Clipper</h1>
+    <form id="settings-form">
+      <label for="badge-color">Цвет фона бейджа</label>
+      <input id="badge-color" name="badgeColor" type="color" required>
+      <label for="max-items">Максимальное количество записей (10–200)</label>
+      <input id="max-items" name="maxItems" type="number" min="10" max="200" required>
+      <label><input id="auto-read" name="autoMarkRead" type="checkbox"> Автоматически отмечать запись прочитанной при переходе по ссылке</label>
+      <button type="submit">Сохранить настройки</button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+</body>
+</html>
